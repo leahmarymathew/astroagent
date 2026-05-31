@@ -1,0 +1,44 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "astroagent"
+version = "0.1.0"
+description = "Astrological AI agent backend"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph",
+    "langgraph-checkpoint-sqlite",
+    "langchain-groq",
+    "langchain-core",
+    "fastapi",
+    "uvicorn[standard]",
+    "python-dotenv",
+    "pyswisseph",
+    "geopy",
+    "timezonefinder",
+    "pytz",
+    "numpy",
+    "faiss-cpu",
+    "sentence-transformers",
+    "pydantic",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "httpx",
+    "ruff",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/astroagent"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
